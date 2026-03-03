@@ -44,6 +44,20 @@ export function ExpenseForm({
     label: category,
   }));
 
+  const [isCategoryModalOpen, setIsCategoryModalOpen] = React.useState(false); 
+  const [newCategory, setNewCategory] = React.useState("");
+
+  const handleAddCategory = async () => { 
+    try { 
+      await createCategory({ name: newCategory }); // call API 
+      EXPENSE_CATEGORIES.push(newCategory); // update frontend 
+      setNewCategory(""); 
+      setIsCategoryModalOpen(false); 
+    } catch (err) { 
+      console.error(err); 
+    } 
+  };
+  
   return (
     <form onSubmit={handleSubmit} style={formStyle}>
       <TextField
@@ -78,7 +92,35 @@ export function ExpenseForm({
         fullWidth
         required
       />
-
+      <Button type="button"
+        variant="secondary" 
+        onClick={() => setIsCategoryModalOpen(true)} 
+      > 
+        Add Category 
+      </Button>
+      
+      {isCategoryModalOpen && (
+      <Modal
+        isOpen={isCategoryModalOpen}
+        onClose={() => setIsCategoryModalOpen(false)}
+        title="Add New Category"
+      >
+        <TextField
+          label="Category Name"
+          value={newCategory}
+          onChange={(e) => setNewCategory(e.target.value)}
+          fullWidth
+        />
+        <Button
+          type="button"
+          onClick={handleAddCategory}
+          disabled={!newCategory.trim()}
+        >
+          Save
+        </Button>
+      </Modal>
+    )}
+      
       <TextField
         label="Date"
         type="date"
