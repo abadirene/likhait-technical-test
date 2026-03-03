@@ -101,6 +101,12 @@ const HistoryPage: React.FC = () => {
   );
   const total = categories.reduce((sum, cat) => sum + cat.amount, 0);
   const totalCount = categories.reduce((sum, cat) => sum + cat.count, 0);
+  // Sort expenses by expenseDate descending (newest first) 
+  const sortedExpenses = [...expenses].sort( 
+    (a, b) => 
+      new Date(b.expenseDate).getTime() - 
+      new Date(a.expenseDate).getTime() 
+  );
 
   const pageStyle: React.CSSProperties = {
     padding: "48px 64px",
