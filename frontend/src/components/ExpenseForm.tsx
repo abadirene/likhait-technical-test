@@ -44,6 +44,8 @@ export function ExpenseForm({
     label: category,
   }));
 
+  const today = new Date().toISOString().split("T")[0]; 
+  
   return (
     <form onSubmit={handleSubmit} style={formStyle}>
       <TextField
@@ -78,16 +80,22 @@ export function ExpenseForm({
         fullWidth
         required
       />
-
-      <TextField
-        label="Date"
-        type="date"
-        value={formData.date}
-        onChange={(e) => handleChange("date", e.target.value)}
-        error={errors.date}
-        fullWidth
-        required
-      />
+      
+      <TextField 
+        label="Date" 
+        type="date" 
+        value={formData.date || today} 
+        onChange={(e) => { 
+          if (e.target.value > today) { 
+            alert("Cannot select a future date"); // simple validation 
+            return; 
+          } 
+          handleChange("date", e.target.value); 
+        }} 
+        max={today} // prevents selecting future dates in date picker 
+        error={errors.date} 
+        fullWidth required 
+        />
 
       <div style={buttonGroupStyle}>
         <Button
